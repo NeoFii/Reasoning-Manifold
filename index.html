@@ -65,6 +65,7 @@
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
   <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -243,7 +244,7 @@
           <div class="column is-half">
             <div class="diagnostic-box">
               <p class="diagnostic-label">Label-free reasoning health diagnostic</p>
-              <p class="diagnostic-formula">H = log(D<sub>world</sub>) · V / exp(εD<sub>stim</sub>)</p>
+              <p class="diagnostic-formula" id="diagnostic-formula"></p>
               <p>D<sub>world</sub> measures representational expressivity, D<sub>stim</sub> measures stimulus-induced manifold dimensionality, and V measures information volume preserved during inference.</p>
             </div>
           </div>
@@ -299,6 +300,21 @@
       </div>
     </section>
 
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Code</h2>
+        <div class="content has-text-centered">
+          <p>Our experiments are built on the <a href="https://pypi.org/project/perceptual-manifold-geometry/" target="_blank"><strong>perceptual-manifold-geometry</strong></a> Python package, which provides geometric analysis tools for high-dimensional data manifolds including intrinsic dimension, curvature, density, and topological structure.</p>
+          <p>
+            <a href="https://pypi.org/project/perceptual-manifold-geometry/" target="_blank" class="external-link button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fab fa-python"></i></span>
+              <span>PyPI Package</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="section hero is-light" id="BibTeX">
       <div class="container is-max-desktop content">
         <div class="bibtex-header">
@@ -309,7 +325,7 @@
           </button>
         </div>
         <pre id="bibtex-code"><code>@misc{ma2026reasoning,
-  title={Reasoning Emerges from Constrained Inference Manifolds in Large Language Models},
+  title={Reasoning emerges from constrained inference manifolds in large language models},
   author={Yanbiao Ma and Fei Luo and Linfeng Zhang and Chuangxin Zhao and Mingxuan Wang and Yinan Wu and Zhe Qian and Yang Lu and Long Chen and Zhao Cao and Xiaoshuai Hao and Ji-Rong Wen and Jungong Han},
   year={2026},
   eprint={2605.08142},
@@ -327,12 +343,24 @@
         <div class="column is-8">
           <div class="content">
             <p>
-              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This project page presents our work on understanding reasoning in large language models through the lens of constrained inference manifolds.
+            </p>
+            <p>
+              This page was adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
             </p>
           </div>
         </div>
       </div>
     </div>
   </footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var el = document.getElementById("diagnostic-formula");
+      if (el) {
+        katex.render("\\mathscr{H} = \\log(D_{\\text{world}}) \\cdot \\frac{V}{\\exp(\\varepsilon D_{\\text{stim}})}", el, {displayMode: true, throwOnError: false});
+      }
+    });
+  </script>
 </body>
 </html>
