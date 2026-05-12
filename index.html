@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="Reasoning Emerges from Constrained Inference Manifolds in Large Language Models">
+  <meta name="description" content="A label-free view of LLM reasoning dynamics: inference-time representations self-organize into constrained low-dimensional manifolds.">
+  <meta name="keywords" content="large language models, reasoning, inference dynamics, manifold learning, intrinsic dimensionality, information volume, label-free evaluation">
+  <meta name="author" content="Yanbiao Ma, Fei Luo, Linfeng Zhang, Chuangxin Zhao, Mingxuan Wang, Yinan Wu, Zhe Qian, Yang Lu, Long Chen, Zhao Cao, Xiaoshuai Hao, Ji-Rong Wen, Jungong Han">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Reasoning Manifold">
+  <meta property="og:title" content="Reasoning Emerges from Constrained Inference Manifolds in Large Language Models">
+  <meta property="og:description" content="A label-free diagnostic framework for studying LLM reasoning as geometric and informational dynamics inside representation space.">
+  <meta property="og:url" content="https://arxiv.org/abs/2605.08142">
+  <meta property="og:image" content="static/images/figure1.webp">
+  <meta property="og:image:width" content="1853">
+  <meta property="og:image:height" content="789">
+  <meta property="og:image:alt" content="Reasoning manifolds in large language models">
+  <meta property="article:published_time" content="2026-05-02T00:00:00.000Z">
+  <meta property="article:author" content="Yanbiao Ma">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Large Language Models">
+  <meta property="article:tag" content="Reasoning">
+  <meta property="article:tag" content="Manifold Learning">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reasoning Emerges from Constrained Inference Manifolds in Large Language Models">
+  <meta name="twitter:description" content="Reasoning in LLMs is studied through inference-time representation geometry rather than task labels alone.">
+  <meta name="twitter:image" content="static/images/figure1.webp">
+  <meta name="twitter:image:alt" content="Reasoning manifolds in large language models">
+
+  <meta name="citation_title" content="Reasoning Emerges from Constrained Inference Manifolds in Large Language Models">
+  <meta name="citation_author" content="Ma, Yanbiao">
+  <meta name="citation_author" content="Luo, Fei">
+  <meta name="citation_author" content="Zhang, Linfeng">
+  <meta name="citation_author" content="Zhao, Chuangxin">
+  <meta name="citation_author" content="Wang, Mingxuan">
+  <meta name="citation_author" content="Wu, Yinan">
+  <meta name="citation_author" content="Qian, Zhe">
+  <meta name="citation_author" content="Lu, Yang">
+  <meta name="citation_author" content="Chen, Long">
+  <meta name="citation_author" content="Cao, Zhao">
+  <meta name="citation_author" content="Hao, Xiaoshuai">
+  <meta name="citation_author" content="Wen, Ji-Rong">
+  <meta name="citation_author" content="Han, Jungong">
+  <meta name="citation_publication_date" content="2026/05/02">
+  <meta name="citation_arxiv_id" content="2605.08142">
+  <meta name="citation_pdf_url" content="static/pdfs/2605.08142v1.pdf">
+
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Reasoning Emerges from Constrained Inference Manifolds in Large Language Models</title>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Reasoning Emerges from Constrained Inference Manifolds in Large Language Models",
+    "description": "A label-free diagnostic framework for studying LLM reasoning as geometric and informational dynamics inside representation space.",
+    "author": [
+      {"@type": "Person", "name": "Yanbiao Ma", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Fei Luo", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Linfeng Zhang", "affiliation": [{"@type": "Organization", "name": "Tsinghua University"}, {"@type": "Organization", "name": "Xiaomi EV"}]},
+      {"@type": "Person", "name": "Chuangxin Zhao", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}},
+      {"@type": "Person", "name": "Mingxuan Wang", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Yinan Wu", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}},
+      {"@type": "Person", "name": "Zhe Qian", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Yang Lu", "affiliation": {"@type": "Organization", "name": "Xiamen University"}},
+      {"@type": "Person", "name": "Long Chen", "affiliation": {"@type": "Organization", "name": "Xiaomi EV"}},
+      {"@type": "Person", "name": "Zhao Cao", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Xiaoshuai Hao", "affiliation": {"@type": "Organization", "name": "Xiaomi EV"}},
+      {"@type": "Person", "name": "Ji-Rong Wen", "affiliation": {"@type": "Organization", "name": "Renmin University of China"}},
+      {"@type": "Person", "name": "Jungong Han", "affiliation": {"@type": "Organization", "name": "Tsinghua University"}}
+    ],
+    "datePublished": "2026-05-02",
+    "identifier": "arXiv:2605.08142",
+    "url": "https://arxiv.org/abs/2605.08142",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "static/pdfs/2605.08142v1.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    "keywords": ["large language models", "reasoning", "inference dynamics", "manifold learning", "intrinsic dimensionality", "information volume"],
+    "abstract": "Reasoning in large language models is predominantly evaluated through labeled benchmarks, conflating task performance with the quality of internal inference. This work studies reasoning as an intrinsic dynamical process by examining the evolution of internal representations during inference.",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <section class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">Reasoning Emerges from Constrained Inference Manifolds in Large Language Models</h1>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Yanbiao Ma<sup>1</sup>,</span>
+                <span class="author-block">Fei Luo<sup>1</sup>,</span>
+                <span class="author-block">Linfeng Zhang<sup>2,3</sup>,</span>
+                <span class="author-block">Chuangxin Zhao<sup>2</sup>,</span>
+                <span class="author-block">Mingxuan Wang<sup>1</sup>,</span>
+                <span class="author-block">Yinan Wu<sup>2</sup>,</span>
+                <span class="author-block">Zhe Qian<sup>1</sup>,</span>
+                <span class="author-block">Yang Lu<sup>4</sup>,</span>
+                <span class="author-block">Long Chen<sup>3</sup>,</span>
+                <span class="author-block">Zhao Cao<sup>1</sup>,</span>
+                <span class="author-block">Xiaoshuai Hao<sup>†‡3</sup>,</span>
+                <span class="author-block">Ji-Rong Wen<sup>†1</sup>,</span>
+                <span class="author-block">Jungong Han<sup>†2</sup></span>
+              </div>
+
+              <div class="is-size-5 publication-authors publication-affiliations">
+                <span class="author-block"><sup>1</sup>Renmin University of China</span>
+                <span class="author-block"><sup>2</sup>Tsinghua University</span>
+                <span class="author-block"><sup>3</sup>Xiaomi EV</span>
+                <span class="author-block"><sup>4</sup>Xiamen University</span>
+              </div>
+
+              <div class="publication-notes">
+                <div style="color: #000;"><sup>†</sup>Corresponding authors &nbsp; <sup>‡</sup>Project leader</div>
+                <div>ybma1998@ruc.edu.cn &nbsp; haoxiaoshuai@xiaomi.com &nbsp; jrwen@ruc.edu.cn &nbsp; jghan@tsinghua.edu.cn</div>
+              </div>
+
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2605.08142" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Reasoning in large language models is predominantly evaluated through labeled benchmarks, conflating task performance with the quality of internal inference. Here we study reasoning as an intrinsic dynamical process by examining the evolution of internal representations during inference.
+              </p>
+              <p>
+                We find that inference-time dynamics consistently self-organize into low-dimensional manifolds embedded within high-dimensional representation spaces. Such geometric compression is pervasive, but it is not sufficient for stable or reliable reasoning. Effective reasoning dynamics emerge within a constrained structural regime characterized by three conditions: adequate representational expressivity, spontaneous manifold compression, and preservation of non-degenerate information volume within the compressed subspace.
+              </p>
+              <p>
+                Based on these insights, we introduce a unified, label-free diagnostic computed solely from internal dynamics. The findings suggest that reasoning in LLMs is fundamentally governed by geometric and informational constraints, offering a complementary framework to benchmark-centric assessment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Key Findings</h2>
+        <div class="columns is-variable is-5">
+          <div class="column">
+            <article class="insight-card">
+              <span class="insight-number">01</span>
+              <h3>Reasoning trajectories collapse into manifolds</h3>
+              <p>Inference-time hidden states rapidly concentrate on compact, low-dimensional trajectories despite living inside high-dimensional representation spaces.</p>
+            </article>
+          </div>
+          <div class="column">
+            <article class="insight-card">
+              <span class="insight-number">02</span>
+              <h3>Compression alone is not enough</h3>
+              <p>Models with similarly low intrinsic dimensionality can exhibit very different reasoning behavior, so healthy reasoning requires additional structural constraints.</p>
+            </article>
+          </div>
+          <div class="column">
+            <article class="insight-card">
+              <span class="insight-number">03</span>
+              <h3>A label-free diagnostic exposes reasoning health</h3>
+              <p>The proposed score combines world expressivity, stimulus-induced dimensionality, and information volume without using task labels or reference answers.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Constrained Inference Manifolds</h2>
+        <div class="columns is-vcentered">
+          <div class="column is-half">
+            <div class="content">
+              <p>
+                The paper reframes reasoning as a dynamical process unfolding in representation space during generation. Across model families, scales, and prompts, internal trajectories become low-dimensional during inference while the underlying vocabulary embedding space remains highly expressive.
+              </p>
+              <p>
+                Robust reasoning appears when three constraints are jointly satisfied: the model retains broad representational expressivity, inference dynamics organize into compact manifolds, and those manifolds preserve non-degenerate information volume.
+              </p>
+            </div>
+          </div>
+          <div class="column is-half">
+            <div class="diagnostic-box">
+              <p class="diagnostic-label">Label-free reasoning health diagnostic</p>
+              <p class="diagnostic-formula">H = log(D<sub>world</sub>) · V / exp(εD<sub>stim</sub>)</p>
+              <p>D<sub>world</sub> measures representational expressivity, D<sub>stim</sub> measures stimulus-induced manifold dimensionality, and V measures information volume preserved during inference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Paper Figures</h2>
+        <div class="figure-showcase">
+          <article class="figure-single-card">
+            <img src="static/images/figure1.webp" alt="Figure 1: Inference-time reasoning dynamics self-organize into low-dimensional manifolds" loading="lazy">
+            <div class="figure-caption">
+              <span>Figure 1</span>
+              <h3>Inference-time dynamics self-organize into low-dimensional manifolds</h3>
+              <p>Layer-wise intrinsic dimensionality reveals compact reasoning trajectories across representative LLM families.</p>
+            </div>
+          </article>
+          <article class="figure-single-card">
+            <img src="static/images/figure2.webp" alt="Figure 2: Low-dimensional organization is robust across stimuli and decoupled from global representational capacity" loading="lazy">
+            <div class="figure-caption">
+              <span>Figure 2</span>
+              <h3>Low-dimensional organization is robust across stimuli</h3>
+              <p>Inference trajectories concentrate on compact manifolds while static vocabulary embeddings retain high dimensionality.</p>
+            </div>
+          </article>
+          <article class="figure-single-card">
+            <img src="static/images/figure3.webp" alt="Figure 3: Low-dimensional structure alone does not ensure robust reasoning" loading="lazy">
+            <div class="figure-caption">
+              <span>Figure 3</span>
+              <h3>Low dimensionality alone does not ensure robust reasoning</h3>
+              <p>Benchmark correlations show that compression by itself cannot explain reasoning quality.</p>
+            </div>
+          </article>
+          <article class="figure-single-card">
+            <img src="static/images/figure4.webp" alt="Figure 4: Healthy reasoning preserves information volume within compact manifolds" loading="lazy">
+            <div class="figure-caption">
+              <span>Figure 4</span>
+              <h3>Healthy reasoning preserves information volume</h3>
+              <p>Effective reasoning balances geometric constraint with non-degenerate structured variation.</p>
+            </div>
+          </article>
+          <article class="figure-single-card">
+            <img src="static/images/figure5.webp" alt="Figure 5: Unified diagnostic predicts reasoning robustness" loading="lazy">
+            <div class="figure-caption">
+              <span>Figure 5</span>
+              <h3>Unified diagnostic predicts reasoning robustness</h3>
+              <p>The label-free diagnostic integrates expressivity, manifold compression, and information volume.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@misc{ma2026reasoning,
+  title={Reasoning Emerges from Constrained Inference Manifolds in Large Language Models},
+  author={Yanbiao Ma and Fei Luo and Linfeng Zhang and Chuangxin Zhao and Mingxuan Wang and Yinan Wu and Zhe Qian and Yang Lu and Long Chen and Zhao Cao and Xiaoshuai Hao and Ji-Rong Wen and Jungong Han},
+  year={2026},
+  eprint={2605.08142},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2605.08142}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
